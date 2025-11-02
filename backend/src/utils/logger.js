@@ -1,13 +1,11 @@
 import winston from 'winston';
 import path from 'path';
-import { promises as fs } from 'fs';
+import fs from 'fs';
 
 // Create logs directory if it doesn't exist
 const logsDir = path.join(process.cwd(), 'logs');
-try {
-  await fs.access(logsDir);
-} catch {
-  await fs.mkdir(logsDir, { recursive: true });
+if (!fs.existsSync(logsDir)) {
+  fs.mkdirSync(logsDir, { recursive: true });
 }
 
 // Define log format
