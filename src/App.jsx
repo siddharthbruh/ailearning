@@ -4,6 +4,7 @@ import { ErrorBoundary } from './components/common/ErrorBoundary'
 import { Header } from './components/common/Header'
 import { Footer } from './components/common/Footer'
 import { Loading } from './components/common/Loading'
+import { AuthProvider } from './context/AuthContext'
 
 // Lazy load pages for better performance
 const Home = React.lazy(() => import('./components/pages/Home'))
