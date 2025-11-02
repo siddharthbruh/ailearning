@@ -22,27 +22,29 @@ const OrderConfirmation = React.lazy(() => import('./components/pages/OrderConfi
 function App() {
   return (
     <div className="App">
-      <ErrorBoundary>
-        <Header />
-        <main>
-          <Suspense fallback={<Loading />}>
-            <Routes>
-              <Route path="/" element={<Home />} />
-              <Route path="/gallery" element={<Gallery />} />
-              <Route path="/services" element={<Services />} />
-              <Route path="/custom" element={<CustomOrder />} />
-              <Route path="/pricing" element={<Pricing />} />
-              <Route path="/subscription" element={<Subscription />} />
-              <Route path="/dashboard" element={<Dashboard />} />
-              <Route path="/profile" element={<Profile />} />
-              <Route path="/upload" element={<Upload />} />
-              <Route path="/checkout" element={<Checkout />} />
-              <Route path="/success" element={<OrderConfirmation />} />
-            </Routes>
-          </Suspense>
-        </main>
-        <Footer />
-      </ErrorBoundary>
+      <AuthProvider>
+        <ErrorBoundary>
+          <Header />
+          <main>
+            <Suspense fallback={<Loading />}>
+              <Routes>
+                <Route path="/" element={<Home />} />
+                <Route path="/gallery" element={<Gallery />} />
+                <Route path="/services" element={<Services />} />
+                <Route path="/custom" element={<CustomOrder />} />
+                <Route path="/pricing" element={<Pricing />} />
+                <Route path="/subscription" element={<Subscription />} />
+                <Route path="/dashboard" element={<Dashboard />} />
+                <Route path="/profile" element={<Profile />} />
+                <Route path="/upload" element={<Upload />} />
+                <Route path="/checkout" element={<Checkout />} />
+                <Route path="/success" element={<OrderConfirmation />} />
+              </Routes>
+            </Suspense>
+          </main>
+          <Footer />
+        </ErrorBoundary>
+      </AuthProvider>
     </div>
   )
 }
