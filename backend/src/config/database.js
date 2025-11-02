@@ -35,4 +35,5 @@ process.on('SIGINT', async () => {
   process.exit(0);
 });
 
+export { connectDB };
 export default connectDB;
